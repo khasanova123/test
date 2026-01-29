@@ -5,6 +5,7 @@ Telegram-бот для учёта криптопортфеля.
 
 import asyncio
 import logging
+import os
 import sqlite3
 import aiohttp
 from aiogram import Bot, Dispatcher, types
@@ -14,7 +15,7 @@ from aiogram.filters import Command
 logging.basicConfig(level=logging.INFO)
 
 # Токен бота (потом вынесем в переменные окружения)
-BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 # Инициализация бота и диспетчера
 bot = Bot(token=BOT_TOKEN)
